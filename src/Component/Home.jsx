@@ -149,6 +149,9 @@ const HeroScene3D = () => {
   );
 };
 
+// ────────────────────────────────────────────────
+// PARTICLES + VARIANTS (unchanged)
+// ────────────────────────────────────────────────
 
 const particlesOptions = {
   fullScreen: { enable: false },
@@ -192,6 +195,9 @@ const scaleOnHover = {
   hover: { scale: 1.05, transition: { duration: 0.4 } },
 };
 
+// ────────────────────────────────────────────────
+// MAIN HOME COMPONENT
+// ────────────────────────────────────────────────
 
 export default function Home() {
   const particlesInit = useCallback(async (engine) => {
@@ -211,7 +217,7 @@ export default function Home() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-red-900/10 rounded-full blur-3xl" />
       </div>
 
-      
+      {/* ─── Hero ──────────────────────────────────────── */}
       <section className="relative min-h-screen flex items-center justify-center px-6 md:px-12 lg:px-24 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Canvas>

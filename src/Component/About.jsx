@@ -5,6 +5,8 @@ import React, {
   useState,
   Suspense,
 } from "react";
+import axios from "axios";
+import { toast } from "react-toastify";
 import Particles from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import {
@@ -40,10 +42,6 @@ import { useNavigate } from "react-router-dom";
 import img1 from "./Mobile/img/mobileviewpart1.png";
 import img2 from "./Mobile/img/mobileviewpart2.png";
 import img3 from "./Mobile/img/mobileviewpart3.png";
-
-
-
-
 
 import img6 from "./Mobile/img/mobileview.png";
 import FounderImg from "./Mobile/img/nagar.jpg";
@@ -224,8 +222,6 @@ export default function About() {
     category: "",
   });
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState("");
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -240,28 +236,11 @@ export default function About() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setError("");
-    setSuccess(false);
 
     try {
-      const response = await fetch(
-        "https://atla-knots-solution-admin-1.onrender.com/query/create",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        },
-      );
+      await axios.post("http://localhost:8000/query/create", formData);
 
-      if (!response.ok) {
-        throw new Error("Failed to submit. Please try again.");
-      }
-
-      await response.json();
-
-      setSuccess(true);
+      toast.success("Query submitted successfully!");
       setFormData({
         name: "",
         email: "",
@@ -272,10 +251,9 @@ export default function About() {
 
       setTimeout(() => {
         setIsModalOpen(false);
-        setSuccess(false);
       }, 2000);
     } catch (err) {
-      setError(err.message || "Something went wrong");
+      toast.error(err.message || "Something went wrong");
     } finally {
       setLoading(false);
     }
@@ -379,11 +357,11 @@ export default function About() {
                   Get Started
                 </button>
               </div>
-              <div className="w-full md:w-12/12 order-1 md:order-2">
+              <div className="w-full md:w-12/12 self-end-safe  order-1 md:order-5">
                 <img
                   src={img4}
                   alt="Collaboration"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover self-auto"
                 />
               </div>
             </div>
@@ -541,15 +519,6 @@ export default function About() {
                     >
                       {loading ? "Sending..." : "Submit Inquiry"}
                     </button>
-
-                    {success && (
-                      <p className="text-green-400 text-center font-medium">
-                        Thank you! We'll get back to you soon.
-                      </p>
-                    )}
-                    {error && (
-                      <p className="text-red-400 text-center">{error}</p>
-                    )}
                   </form>
                 </motion.div>
               </motion.div>
